@@ -1,10 +1,4 @@
-import MotionCards from "./animations/motionCards";
-import {
-    sectionWrapper,
-    sectionTitle,
-    gridWrapper,
-    linkBaseInbetween
-} from "../styles";
+import MotionCards from "../components/animations/motionCards";
 
 export default function Skills() {
     const skills = [
@@ -19,22 +13,27 @@ export default function Skills() {
     ];
 
     return (
-        <section id="skills" className={sectionWrapper}>
-        <h2 className={sectionTitle}>Skills</h2>
+        <section id="skills">
+        <h2>Skills</h2>
 
-        <div className={gridWrapper}>
+        <div>
             {skills.map((skill, index) => (
                 <MotionCards key={index} index={index}>
                     {skill.name && (
                         <p>{skill.name}</p>
                     )}
                     {skill.link && (
-                        <a href={skill.link} target="_blank" rel="noopener noreferrer" className={linkBaseInbetween} aria-label={`View ${skill.name} certificate (opens in a new tab)`}>
+                        <a 
+                            href={skill.link} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            aria-label={`View ${skill.name} certificate (opens in a new tab)`}
+                        >
                             Certificate →
                         </a>
                     )}
                     {skill.link === undefined && (
-                        <p className="text-gray-500 italic">
+                        <p>
                             Project experience
                         </p>
                     )}

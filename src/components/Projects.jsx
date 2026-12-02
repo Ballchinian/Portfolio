@@ -1,4 +1,3 @@
-import { sectionBase, headingBase, cardBaseReverse, linkBase } from "../styles";
 export default function Projects() {
     const projects = [
         {
@@ -52,15 +51,14 @@ export default function Projects() {
     ];
 
     return (
-        <section id="projects" className={sectionBase}>
-        <h3 className={headingBase}>Highlighted Projects</h3>
-        <div className="grid md:grid-cols-2 gap-8">
+        <section id="projects">
+        <h3>Highlighted Projects</h3>
+        <div>
             {projects.map((project, i) => (
                 <div
                     key={i}
-                    className={`${cardBaseReverse} min-h-[180px]`}
                 >
-                    <h4 className="text-xl font-bold mb-2 flex items-center gap-2">
+                    <h4>
                         {project.icon && (
                             <img
                                 src={project.icon}
@@ -69,22 +67,21 @@ export default function Projects() {
                                 loading="lazy"
                                 width="24"
                                 height="24"
-                                className="w-6 h-6 shrink-0 object-contain rounded-sm"
                             />
                         )}
                         {project.title}
                     </h4>
 
-                    <p className="text-gray-300 mb-4">
+                    <p>
                         {project.description}
                     </p>
                     
-                    <div className="flex justify-between items-center mt-auto">
+                    <div>
                         <a
                             href={project.codeLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={linkBase}
+
                             aria-label={`View source code for ${project.title} on GitHub (opens in a new tab)`}
                         >
                             View Code →
@@ -95,7 +92,6 @@ export default function Projects() {
                                 href={project.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={linkBase}
                                 aria-label={`View the live ${project.title} project (opens in a new tab)`}
                             >
                                 View Project →

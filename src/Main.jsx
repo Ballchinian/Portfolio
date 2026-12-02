@@ -1,11 +1,16 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router";
+import Homepage from "./pages/Homepage/Homepage";
+import Evidence from "./pages/Evidence/Evidence";
+
 import "./portfolio.css";
 
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-    <React.StrictMode>
-        <App />
-    </React.StrictMode>
+createRoot(document.getElementById("root")).render(
+    <BrowserRouter>
+        <Routes>
+            <Route path="/" element={<Homepage />} />
+            <Route path="/evidence" element={<Evidence />} />
+        </Routes>
+    </BrowserRouter>
 );

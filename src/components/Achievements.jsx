@@ -1,10 +1,4 @@
-import MotionCards from "./animations/motionCards";
-import {
-    sectionWrapper,
-    sectionTitle,
-    gridWrapper,
-    linkBaseInbetween
-} from "../styles";
+import MotionCards from "../components/animations/motionCards";
 
 export default function Achievements() {
     const achievements = [
@@ -15,23 +9,23 @@ export default function Achievements() {
     ];
 
     return (
-        <section id="achievements" className={sectionWrapper}>
-        <h3 className={sectionTitle}>Achievements</h3>
+        <section>
+            <h3>Achievements</h3>
 
-        <div className={gridWrapper}>
-            {achievements.map((achi, index) => (
-                <MotionCards key={index} index={index}>
-                    {achi.desc && (
-                        <p>{achi.desc}</p>
-                    )}
-                    {achi.link && (
-                        <a href={achi.link} target="_blank" rel="noopener noreferrer" className={linkBaseInbetween} aria-label={`View evidence for: ${achi.desc} (opens in a new tab)`}>
-                        View →
-                        </a>
-                    )}
-                </MotionCards>
-            ))}
-        </div>
+            <div>
+                {achievements.map((achi, index) => (
+                    <MotionCards key={index} index={index}>
+                        {achi.desc && (
+                            <p>{achi.desc}</p>
+                        )}
+                        {achi.link && (
+                            <a href={achi.link} target="_blank" rel="noopener noreferrer" aria-label={`View evidence for: ${achi.desc} (opens in a new tab)`}>
+                            View →
+                            </a>
+                        )}
+                    </MotionCards>
+                ))}
+            </div>
         </section>
     );
 }
