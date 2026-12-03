@@ -1,6 +1,6 @@
 export default function About() {
     return (
-        <section>
+        <section id="about">
             <h2>About Me</h2>
             <p>
                 I’m a software engineer with experience in web development, backend

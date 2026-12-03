@@ -1,6 +1,6 @@
 export default function Contact() {
     return (
-        <section>
+        <section id="contact">
             <h3>Get In Touch</h3>
             <p>
                 If this profile has caught your attention and you think I could be a good fit for your team, please don't hesitate to reach out. I'm always open to discussing new opportunities and collaborations.

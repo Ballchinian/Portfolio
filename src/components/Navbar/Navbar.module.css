@@ -1,0 +1,23 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background-color: var(--color-sec-bg);
+}
+
+.list {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: var(--space-sm) var(--space-md);
+    list-style: none;
+}
+
+.list a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.list a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}

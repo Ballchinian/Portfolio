@@ -1,4 +1,4 @@
-import MotionCards from "../components/animations/motionCards";
+import MotionCards from "../animations/motionCards";
 
 export default function Achievements() {
     const achievements = [
@@ -9,7 +9,7 @@ export default function Achievements() {
     ];
 
     return (
-        <section>
+        <section id="achievements">
             <h3>Achievements</h3>
 
             <div>

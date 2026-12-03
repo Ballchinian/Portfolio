@@ -3,9 +3,6 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Homepage from "./pages/Homepage/Homepage";
 import Evidence from "./pages/Evidence/Evidence";
 
-import "./portfolio.css";
-
-
 createRoot(document.getElementById("root")).render(
     <BrowserRouter>
         <Routes>

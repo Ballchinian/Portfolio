@@ -1,4 +1,4 @@
-import MotionCards from "../components/animations/motionCards";
+import MotionCards from "../animations/motionCards";
 
 export default function Skills() {
     const skills = [
