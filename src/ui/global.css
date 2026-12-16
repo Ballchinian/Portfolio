@@ -1,6 +1,12 @@
-html { scroll-padding-top: 4rem; } /* roughly the navbar's height */
+html { scroll-padding-top: 4rem; }
 
 body {
-    background-color: var(--color-main-background);
-    color: var(--color-main-text);
+    font-family: var(--font-serif);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    p, a{
+        font-family: var(--font-sans);
+        font-size: var(--font-size-lg);
+    }
 }
