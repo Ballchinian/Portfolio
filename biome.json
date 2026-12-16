@@ -9,9 +9,10 @@
 		"includes": ["**", "!!**/dist"]
 	},
 	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab"
-	},
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4
+    },
 	"linter": {
 		"enabled": true,
 		"rules": {
