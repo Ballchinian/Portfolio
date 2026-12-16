@@ -1,13 +1,14 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router";
-import Homepage from "./pages/Homepage/Homepage";
-import Evidence from "./pages/Evidence/Evidence";
+import { BrowserRouter } from "react-router";
+import App from "./App";
 
-createRoot(document.getElementById("root")).render(
+const rootElement = document.getElementById("root");
+if (!rootElement) {
+    throw new Error('Root element "#root" not found in index.html');
+}
+
+createRoot(rootElement).render(
     <BrowserRouter>
-        <Routes>
-            <Route path="/" element={<Homepage />} />
-            <Route path="/evidence" element={<Evidence />} />
-        </Routes>
+        <App />
     </BrowserRouter>
 );
