@@ -11,10 +11,6 @@
     cursor: pointer;
 }
 
-.icon {
-    flex-shrink: 0;
-}
-
 /* Keyboard focus ring: appears for Tab, not for mouse clicks */
 .link[data-focus-visible] {
     outline: 3px solid currentColor;
@@ -35,7 +31,7 @@
     text-decoration-thickness: 2px;
 }
 
-.link[data-variant="inline"] .icon {
+.link[data-variant="inline"] svg {
     margin-inline-start: var(--space-xs);
     vertical-align: -0.125em;
 }
@@ -43,20 +39,6 @@
 .link[data-variant="plain"]:is([data-hovered], [data-focus-visible]) {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-}
-
-/* Button variant (CV link) */
-.link[data-variant="highlighted"] {
-    justify-content: center;
-    padding: var(--space-sm) var(--space-md);
-    color: var(--color-bg);
-    background-color: var(--color-ter-bg);
-    border-radius: var(--radius-md);
-}
-
-.link[data-variant="highlighted"]:is([data-hovered], [data-focus-visible]) {
-    color: var(--color-text);
-    background-color: var(--color-sec-bg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -73,12 +55,5 @@
 
     .link[data-variant="plain"]:is([data-hovered], [data-focus-visible]) {
         transform: scale(1.05);
-    }
-}
-
-/* High Contrast mode removes backgrounds, so the button needs a border to keep its shape */
-@media (forced-colors: active) {
-    .link[data-variant="highlighted"] {
-        border: 1px solid;
     }
 }

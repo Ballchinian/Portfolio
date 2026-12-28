@@ -1,36 +1,48 @@
-:root {
-    --color-bg: #0d1b2a;
-    --color-nav-bg: #1b263b;
-    --color-sec-bg: #20344b;
-    --color-ter-bg: #22d3ee;
+@layer tokens, base, ui;
 
-    --color-text: #e0e1dd;
-    --color-text-grey: #e0e1ddde;
-    --color-text-dark: #a0a7b3;
+@layer tokens {
+    :root {
+        --color-nav-bg: #1b263b;
+        --color-text-grey: #e0e1ddde;
+        --color-text-dark: #a0a7b3;
 
-    --font-serif: Georgia, "Times New Roman", serif;
-    --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --font-serif: Georgia, "Times New Roman", serif;
+        --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
 
-    --font-size-sm: 0.875rem;
-    --font-size-md: 1rem;
-    --font-size-lg: 1.25rem;
-    --font-size-xl: 1.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-md: 1rem;
+        --font-size-lg: 1.25rem;
+        --font-size-xl: 1.75rem;
 
-    --font-size-display: clamp(2.75rem, 7vw, 5rem);
-    --font-size-title: clamp(4rem, 1rem + 5vw, 8rem);
-    --space-section: clamp(4rem, 10vh, 8rem);
+        --font-size-display: clamp(2.75rem, 7vw, 5rem);
+        --font-size-title: clamp(4rem, 1rem + 5vw, 8rem);
+        --space-section: clamp(4rem, 10vh, 8rem);
 
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
 
-    --radius-sm: 6px;
-    --radius-md: 14px;
-    --radius-lg: 28px;
-    --radius-full: 999px;
+        --radius-sm: 6px;
+        --radius-md: 14px;
+        --radius-full: 999px;
 
-    /* px, not rem: WCAG's 44px target size is measured in CSS pixels */
-    --target-size: 44px;
+        /* px, not rem: WCAG's 44px target size is measured in CSS pixels */
+        --target-size: 44px;
+    }
+
+    :root,
+    .ui-dark {
+        color-scheme: dark;
+
+        --color-background: #0d1b2a;
+        --color-text: #e0e1dd;
+        --color-action: #22d3ee;
+        --color-on-action: #0d1b2a;
+        --color-secondary: #415a77;
+        --color-on-secondary: #fff;
+        --color-field: #20344b;
+        --color-on-field: #e0e1dd;
+    }
 }

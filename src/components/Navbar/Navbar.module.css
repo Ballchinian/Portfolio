@@ -30,18 +30,17 @@
 }
 
 /* For dropdown menu */
-.navbar .toggle {
+.toggle {
     display: none;
-    color: var(--color-text);
 }
 
 @media (max-width: 860px) {
     .list,
-    .navbar .cv {
+    .cv {
         display: none;
     }
-    .navbar .toggle {
-        display: inline-flex;
+    .toggle {
+        display: block;
     }
 }
 
@@ -95,7 +94,7 @@
     display: none;
 }
 
-.toggle[aria-expanded="true"] {
+.toggle [aria-expanded="true"] {
     .menu {
         display: none;
     }

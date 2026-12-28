@@ -3,15 +3,14 @@ import {
     Link as AriaLink,
     type LinkProps as AriaLinkProps,
 } from "react-aria-components";
-import { ExternalLink } from "lucide-react";
 import { cx } from "../cx";
-import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
+import { NewTabMark } from "../NewTabMark/NewTabMark";
 import styles from "./Link.module.css";
 
 export interface LinkProps
     extends Omit<AriaLinkProps, "className" | "children"> {
-    /** `inline` for links inside a sentence, `plain` for standalone links, `highlighted` for buttons. */
-    variant?: "inline" | "plain" | "highlighted";
+    /** `inline` for links inside a sentence, `plain` for standalone links. */
+    variant?: "inline" | "plain";
     external?: boolean;
     className?: string;
     children: ReactNode;
@@ -32,16 +31,7 @@ export function Link({
             className={cx(styles.link, className)}
         >
             {children}
-            {external && (
-                <>
-                    <ExternalLink
-                        className={styles.icon}
-                        size="1em"
-                        aria-hidden="true"
-                    />
-                    <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
-                </>
-            )}
+            {external && <NewTabMark />}
         </AriaLink>
     );
 }

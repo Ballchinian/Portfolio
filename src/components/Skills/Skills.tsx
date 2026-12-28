@@ -1,4 +1,5 @@
-import { Link, VisuallyHidden, Card } from "@ui";
+import { Card } from "@ethannewiss/ui";
+import { Link, VisuallyHidden } from "@ui";
 
 export default function Skills({ id }: { id: string }) {
     const skills = [

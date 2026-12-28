@@ -1,7 +1,7 @@
 import "./tokens.css";
 import "./global.css";
+import "@ethannewiss/ui/styles.css";
 
-export { Card } from "./Card/Card";
-export { Button } from "./Button/Button";
 export { Link } from "./Link/Link";
+export { NewTabMark } from "./NewTabMark/NewTabMark";
 export { VisuallyHidden } from "./VisuallyHidden/VisuallyHidden";

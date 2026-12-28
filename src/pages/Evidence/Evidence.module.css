@@ -6,7 +6,7 @@
 
 /* Every other card after the intro (Skills, Achievements) */
 .page > :nth-child(2n + 3) {
-    background-color: var(--color-sec-bg);
+    background-color: var(--color-field);
 }
 
 .section {

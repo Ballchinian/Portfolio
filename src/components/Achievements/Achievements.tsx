@@ -1,4 +1,5 @@
-import { Link, VisuallyHidden, Card } from "@ui";
+import { Card } from "@ethannewiss/ui";
+import { Link, VisuallyHidden } from "@ui";
 
 export default function Achievements({ id }: { id: string }) {
     const achievements = [
