@@ -61,7 +61,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .link {
-        transition: transform 150ms ease, background-color 150ms, color 150ms;
+        transition:
+            transform 150ms ease,
+            background-color 150ms,
+            color 150ms;
     }
 
     .link[data-pressed] {

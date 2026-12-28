@@ -1,3 +1,3 @@
 export function cx(...classNames: (string | false | undefined)[]) {
-    return classNames.filter(Boolean).join(' ');
+    return classNames.filter(Boolean).join(" ");
 }

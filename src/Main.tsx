@@ -10,5 +10,5 @@ if (!rootElement) {
 createRoot(rootElement).render(
     <BrowserRouter>
         <App />
-    </BrowserRouter>
+    </BrowserRouter>,
 );

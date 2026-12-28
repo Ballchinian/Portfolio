@@ -3,19 +3,19 @@
     --color-nav-bg: #1b263b;
     --color-sec-bg: #20344b;
     --color-ter-bg: #22d3ee;
-    
+
     --color-text: #e0e1dd;
     --color-text-grey: #e0e1ddde;
-    --color-text-dark: #9CA3AF;
+    --color-text-dark: #a0a7b3;
 
-    --font-serif: Georgia, 'Times New Roman', serif;
-    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
 
     --font-size-sm: 0.875rem;
     --font-size-md: 1rem;
     --font-size-lg: 1.25rem;
     --font-size-xl: 1.75rem;
-    
+
     --font-size-display: clamp(2.75rem, 7vw, 5rem);
     --font-size-title: clamp(4rem, 1rem + 5vw, 8rem);
     --space-section: clamp(4rem, 10vh, 8rem);

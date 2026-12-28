@@ -1,31 +1,41 @@
-import { Link } from "react-router";
-import { VisuallyHidden } from "react-aria-components";
 import styles from "./Navbar.module.css";
+import { Link, VisuallyHidden } from "@ui";
+import MobileMenu from "./MobileMenu";
 
-const CV_URL = "https://docs.google.com/document/d/1CQp5CApyHOTp70NrTtgSeIAvOunVLe-k_ZdpfKZP-qo/edit?tab=t.0";
+const CV_URL =
+    "https://docs.google.com/document/d/1CQp5CApyHOTp70NrTtgSeIAvOunVLe-k_ZdpfKZP-qo/edit?tab=t.0";
 
-const menuItems = [
-    { label: "About", id: "about" },
-    { label: "Skills", id: "skills" },
-    { label: "Projects", id: "projects" },
-    { label: "Achievements", id: "achievements" },
-    { label: "Contact", id: "contact" },
-];
+export interface NavItem {
+    label: string;
+    href: string;
+}
 
-export default function Navbar() {
+export default function Navbar({ items }: { items: NavItem[] }) {
     return (
-        <nav aria-label="Main" className={styles.navbar}>
-            <ul className={styles.list}>
-                <li><Link to="/">Ethan Newiss</Link></li>
-                {menuItems.map(({ label, id }) => (
-                    <li key={id}><Link to={`/#${id}`}>{label}</Link></li>
-                ))}
-                <li>
-                    <a href={CV_URL} target="_blank" rel="noopener noreferrer">
-                        CV <VisuallyHidden>(opens in a new tab)</VisuallyHidden>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+        <header className={styles.header}>
+            <nav className={styles.navbar}>
+                <Link href="#top" variant="plain" className={styles.name}>
+                    Ethan Newiss<VisuallyHidden>, back to top</VisuallyHidden>
+                </Link>
+                <ul className={styles.list}>
+                    {items.map(({ label, href }) => (
+                        <li key={href}>
+                            <Link href={href} variant="plain">
+                                {label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+                <Link
+                    className={styles.cv}
+                    href={CV_URL}
+                    variant="highlighted"
+                    external
+                >
+                    CV
+                </Link>
+                <MobileMenu items={items} cvUrl={CV_URL} />
+            </nav>
+        </header>
     );
 }

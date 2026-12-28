@@ -1,38 +1,32 @@
-import Navbar from "../../components/Navbar/Navbar";
+import { Card } from "@ui";
 import Intro from "../../components/Intro/Intro";
 import AboutMe from "../../components/AboutMe/AboutMe";
 import Skills from "../../components/Skills/Skills";
 import Projects from "../../components/Projects/Projects";
 import Achievements from "../../components/Achievements/Achievements";
-import Contact from "../../components/Contact/Contact";
 
-import "./homepage.module.css";
+import styles from "./Homepage.module.css";
 
-import { Card } from "@ui";
+export const HOME_SECTIONS = [
+    { id: "about", label: "About", Section: AboutMe },
+    { id: "skills", label: "Skills", Section: Skills },
+    { id: "projects", label: "Projects", Section: Projects },
+    { id: "achievements", label: "Achievements", Section: Achievements },
+];
 
 function Homepage() {
     return (
-        <Card>
-            <Navbar />
-            <Card>
-                <Intro />
+        <div className={styles.page}>
+            <title>Ethan Newiss – Portfolio</title>
+            <Card className={`${styles.intro} ${styles.section}`}>
+                <Intro id="intro" />
             </Card>
-            <Card>
-                <AboutMe />
-            </Card>
-            <Card>
-                <Skills />
-            </Card>
-            <Card>
-                <Projects />
-            </Card>
-            <Card>
-                <Achievements />
-            </Card>
-            <Card>
-                <Contact />
-            </Card>
-        </Card>
+            {HOME_SECTIONS.map(({ id, Section }) => (
+                <Card key={id} className={styles.section}>
+                    <Section id={id} />
+                </Card>
+            ))}
+        </div>
     );
 }
 

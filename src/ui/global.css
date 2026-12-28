@@ -1,12 +1,52 @@
-html { scroll-padding-top: 4rem; }
+/* Keeps jump targets and focused elements below the sticky header (which ends ~8.75rem down) */
+html {
+    scroll-padding-top: 10rem;
+}
 
 body {
+    line-height: 1.5;
     font-family: var(--font-serif);
     background-color: var(--color-bg);
     color: var(--color-text);
 
-    p, a{
+    p,
+    a {
         font-family: var(--font-sans);
         font-size: var(--font-size-lg);
     }
+}
+
+/* 70 characters per line (WCAG 2.2 -> under 80)*/
+p {
+    max-width: 70ch;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    z-index: 100;
+    padding: var(--space-sm) var(--space-md);
+    color: var(--color-bg);
+    background-color: var(--color-ter-bg);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* main is focused by the skip link but isn't interactive, so it needs no ring */
+main:focus {
+    outline: none;
+}
+
+footer {
+    margin-top: 10vh;
 }

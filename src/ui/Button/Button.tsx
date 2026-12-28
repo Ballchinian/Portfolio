@@ -1,14 +1,22 @@
-import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
-import { cx } from '../cx';
-import styles from './Button.module.css';
+import {
+    Button as AriaButton,
+    type ButtonProps as AriaButtonProps,
+} from "react-aria-components";
+import { cx } from "../cx";
+import styles from "./Button.module.css";
 
-export interface ButtonProps extends Omit<AriaButtonProps, 'className'> {
-    variant?: 'primary';
+export interface ButtonProps extends Omit<AriaButtonProps, "className"> {
+    variant?: "primary";
     fullWidth?: boolean;
     className?: string;
 }
 
-export function Button({ variant = 'primary', fullWidth = false, className, ...props }: ButtonProps) {
+export function Button({
+    variant = "primary",
+    fullWidth = false,
+    className,
+    ...props
+}: ButtonProps) {
     return (
         <AriaButton
             {...props}

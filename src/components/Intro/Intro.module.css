@@ -1,0 +1,36 @@
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .work {
+        margin-top: 4vh;
+        padding: 3vh;
+        font-size: var(--space-lg);
+    }
+}
+
+.title {
+    font-size: var(--font-size-title);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+}
+
+.subtitle {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-grey);
+}
+
+.description {
+    color: var(--color-text-dark);
+}
+
+@media (max-width: 890px) {
+    .bracket {
+        display: none;
+    }
+}

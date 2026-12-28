@@ -1,25 +1,29 @@
-export default function Projects() {
+import { Link, VisuallyHidden } from "@ui";
+
+export default function Projects({ id }: { id: string }) {
     const projects = [
         {
             title: "Delvefall",
             description:
-                "A web app that finds Magic: The Gathering cards that do similar things to the card you search for. Peaked at 25k requests in 6 hour.",
+                "A web app that finds Magic: The Gathering cards that do similar things to the card you search for. Peaked at 25k requests in 6 hours",
             link: "https://delvefall.com/",
             codeLink: "https://github.com/Ballchinian/Delvefall",
             icon: "/icons/delvefall.png",
         },
         {
             title: "TTRPG Calculator",
+            full: "Tabletop Role-Playing Game Calculator",
             description:
-                "Simulates ttrpg combat encounters. Analytical tooling with informative feedback.",
+                "Simulates tabletop role-playing game (TTRPG) combat encounters. Analytical tooling with informative feedback.",
             link: "https://ttrpgcalc.netlify.app/",
             codeLink: "https://github.com/Ballchinian/TTRPGCalc",
             icon: "/icons/ttrpg-calculator.png",
         },
         {
-            title: "League Matchmaker",
+            title: "LoL Matchmaker",
+            full: "League of Legends Matchmaker",
             description:
-                "Multipurpose matchmaking for LoL unique per discord server. Glicko mmr system, minimum difference partitioning, and fully scalable",
+                "Multipurpose matchmaking for League of Legends (LoL) unique per Discord server. Glicko Matchmaking Rating (mmr) system, minimum difference partitioning, and fully scalable",
             link: "https://lolmatchmaker.netlify.app",
             codeLink: "https://github.com/Ballchinian/LoLMatchMaker",
             icon: "/icons/league-matchmaker.png",
@@ -32,75 +36,64 @@ export default function Projects() {
             codeLink: "https://github.com/Ballchinian/Availability",
             icon: "/icons/availability.png",
         },
-        {
-            title: "E-Commerce",
-            description:
-                "Full-stack shopping application with secure authentication, advanced product filtering, search capabilities, and persistent shopping carts.",
-            link: "https://e-commercelive.netlify.app/login",
-            codeLink: "https://github.com/Ballchinian/E-Commerce",
-            icon: "/icons/e-commerce.png",
-        },
-        {
-            title: "Reddit Client",
-            description:
-                "A simple Reddit client app built with React and the Reddit API. Browse subreddits, view posts, and read comments.",
-            link: "https://redditappfrontend.netlify.app/",
-            codeLink: "https://github.com/Ballchinian/RedditApp",
-            icon: "/icons/reddit-client.png",
-        }
     ];
 
     return (
-        <section id="projects">
-        <h3>Highlighted Projects</h3>
-        <div>
-            {projects.map((project, i) => (
-                <div
-                    key={i}
-                >
-                    <h4>
-                        {project.icon && (
-                            <img
-                                src={project.icon}
-                                alt=""
-                                aria-hidden="true"
-                                loading="lazy"
-                                width="24"
-                                height="24"
-                            />
-                        )}
-                        {project.title}
-                    </h4>
+        <section id={id} aria-labelledby={`${id}-heading`}>
+            <h2 id={`${id}-heading`}>Hobby Projects</h2>
+            <div>
+                {projects.map((project, i) => (
+                    <div key={i}>
+                        <h3>
+                            {project.icon && (
+                                <img
+                                    src={project.icon}
+                                    alt=""
+                                    aria-hidden="true"
+                                    loading="lazy"
+                                    width="24"
+                                    height="24"
+                                />
+                            )}
+                            {project.full ? (
+                                <abbr title={project.full}>
+                                    {project.title}
+                                </abbr>
+                            ) : (
+                                project.title
+                            )}
+                        </h3>
 
-                    <p>
-                        {project.description}
-                    </p>
-                    
-                    <div>
-                        <a
-                            href={project.codeLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <p>{project.description}</p>
 
-                            aria-label={`View source code for ${project.title} on GitHub (opens in a new tab)`}
-                        >
-                            View Code →
-                        </a>
-
-                        {project.link && (
-                            <a
-                                href={project.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`View the live ${project.title} project (opens in a new tab)`}
+                        <div>
+                            <Link
+                                href={project.codeLink}
+                                variant="plain"
+                                external
                             >
-                                View Project →
-                            </a>
-                        )}
-                </div>
+                                View Code
+                                <VisuallyHidden>
+                                    : {project.title}
+                                </VisuallyHidden>
+                            </Link>
+
+                            {project.link && (
+                                <Link
+                                    href={project.link}
+                                    variant="plain"
+                                    external
+                                >
+                                    View Project
+                                    <VisuallyHidden>
+                                        : {project.title}
+                                    </VisuallyHidden>
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+                ))}
             </div>
-            ))}
-        </div>
         </section>
     );
 }
