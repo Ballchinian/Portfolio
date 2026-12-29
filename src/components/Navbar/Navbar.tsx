@@ -1,9 +1,7 @@
 import styles from "./Navbar.module.css";
 import { Link, VisuallyHidden } from "@ui";
+import CvLink from "./CvLink";
 import MobileMenu from "./MobileMenu";
-
-const CV_URL =
-    "https://docs.google.com/document/d/1CQp5CApyHOTp70NrTtgSeIAvOunVLe-k_ZdpfKZP-qo/edit?tab=t.0";
 
 export interface NavItem {
     label: string;
@@ -26,15 +24,10 @@ export default function Navbar({ items }: { items: NavItem[] }) {
                         </li>
                     ))}
                 </ul>
-                <Link
-                    className={styles.cv}
-                    href={CV_URL}
-                    variant="highlighted"
-                    external
-                >
-                    CV
-                </Link>
-                <MobileMenu items={items} cvUrl={CV_URL} />
+                <div className={styles.cv}>
+                    <CvLink />
+                </div>
+                <MobileMenu items={items} />
             </nav>
         </header>
     );

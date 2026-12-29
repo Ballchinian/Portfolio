@@ -1,6 +1,6 @@
 import { Routes, Route, useNavigate, useHref, useLocation } from "react-router";
 import { RouterProvider } from "react-aria-components";
-import { Card } from "@ui";
+import { Card } from "@ethannewiss/ui";
 import Navbar, { type NavItem } from "./components/Navbar/Navbar";
 import Contact from "./components/Contact/Contact";
 import Homepage, { HOME_SECTIONS } from "./pages/Homepage/Homepage";
@@ -44,7 +44,7 @@ export default function App() {
                 </Routes>
             </main>
             <footer id="contact">
-                <Card>
+                <Card variant="dark">
                     <Contact />
                 </Card>
             </footer>

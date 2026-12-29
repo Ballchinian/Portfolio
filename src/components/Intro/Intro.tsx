@@ -1,5 +1,5 @@
+import { ButtonLink } from "@ethannewiss/ui/react-router";
 import styles from "./Intro.module.css";
-import { Link } from "@ui";
 
 export default function Intro({ id }: { id: string }) {
     return (
@@ -25,13 +25,9 @@ export default function Intro({ id }: { id: string }) {
                 matchmaking systems to combat simulators.
             </p>
 
-            <Link
-                className={styles.work}
-                href="/evidence"
-                variant="highlighted"
-            >
-                View My Work
-            </Link>
+            <div className={styles.work}>
+                <ButtonLink to="/evidence">View My Work</ButtonLink>
+            </div>
         </section>
     );
 }

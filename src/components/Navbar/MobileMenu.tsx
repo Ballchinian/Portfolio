@@ -1,22 +1,21 @@
 import { DialogTrigger, Popover, Dialog } from "react-aria-components";
-import { Button, Link } from "@ui";
+import { Button } from "@ethannewiss/ui";
+import { Link } from "@ui";
 import { Menu, X } from "lucide-react";
 
+import CvLink from "./CvLink";
 import styles from "./Navbar.module.css";
 import type { NavItem } from "./Navbar";
 
-interface MobileMenuProps {
-    items: NavItem[];
-    cvUrl: string;
-}
-
-export default function MobileMenu({ items, cvUrl }: MobileMenuProps) {
+export default function MobileMenu({ items }: { items: NavItem[] }) {
     return (
         <DialogTrigger>
-            <Button className={styles.toggle} aria-label="Menu">
-                <Menu className={styles.menu} aria-hidden="true" />
-                <X className={styles.x} aria-hidden="true" />
-            </Button>
+            <div className={styles.toggle}>
+                <Button variant="quiet" aria-label="Menu">
+                    <Menu className={styles.menu} aria-hidden="true" />
+                    <X className={styles.x} aria-hidden="true" />
+                </Button>
+            </div>
             <Popover
                 className={styles.mobileMenu}
                 placement="bottom end"
@@ -38,13 +37,7 @@ export default function MobileMenu({ items, cvUrl }: MobileMenuProps) {
                                 </li>
                             ))}
                             <li>
-                                <Link
-                                    href={cvUrl}
-                                    variant="highlighted"
-                                    external
-                                >
-                                    CV
-                                </Link>
+                                <CvLink />
                             </li>
                         </ul>
                     )}

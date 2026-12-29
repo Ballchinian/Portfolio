@@ -1,52 +1,59 @@
-/* Keeps jump targets and focused elements below the sticky header (which ends ~8.75rem down) */
-html {
-    scroll-padding-top: 10rem;
-}
-
-body {
-    line-height: 1.5;
-    font-family: var(--font-serif);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-
-    p,
-    a {
-        font-family: var(--font-sans);
-        font-size: var(--font-size-lg);
+@layer base {
+    /* Keeps jump targets and focused elements below the sticky header (which ends ~8.75rem down) */
+    html {
+        scroll-padding-top: 10rem;
     }
-}
 
-/* 70 characters per line (WCAG 2.2 -> under 80)*/
-p {
-    max-width: 70ch;
-}
+    body {
+        line-height: 1.5;
+        font-family: var(--font-sans);
+        background-color: var(--color-background);
+        color: var(--color-text);
 
-ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
+        p,
+        a {
+            font-size: var(--font-size-lg);
+        }
+    }
 
-.skip-link {
-    position: absolute;
-    top: var(--space-md);
-    left: var(--space-md);
-    z-index: 100;
-    padding: var(--space-sm) var(--space-md);
-    color: var(--color-bg);
-    background-color: var(--color-ter-bg);
-    transform: translateY(-200%);
-}
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-serif);
+    }
 
-.skip-link:focus {
-    transform: none;
-}
+    /* 70 characters per line (WCAG 2.2 -> under 80)*/
+    p {
+        max-width: 70ch;
+    }
 
-/* main is focused by the skip link but isn't interactive, so it needs no ring */
-main:focus {
-    outline: none;
-}
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
 
-footer {
-    margin-top: 10vh;
+    .skip-link {
+        position: absolute;
+        top: var(--space-md);
+        left: var(--space-md);
+        z-index: 100;
+        padding: var(--space-sm) var(--space-md);
+        color: var(--color-on-action);
+        background-color: var(--color-action);
+        transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+        transform: none;
+    }
+
+    /* main is focused by the skip link but isn't interactive, so it needs no ring */
+    main:focus {
+        outline: none;
+    }
+
+    footer {
+        margin-top: 10vh;
+    }
 }
