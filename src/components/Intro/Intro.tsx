@@ -1,4 +1,4 @@
-import { ButtonLink } from "@ethannewiss/ui/react-router";
+import { ButtonLink } from "@ethannewiss/ui-react/react-router";
 import styles from "./Intro.module.css";
 
 export default function Intro({ id }: { id: string }) {

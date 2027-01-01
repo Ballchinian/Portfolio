@@ -1,4 +1,4 @@
-import { Card } from "@ethannewiss/ui";
+import { Card } from "@ethannewiss/ui-react";
 import { Link, VisuallyHidden } from "@ui";
 
 export default function Skills({ id }: { id: string }) {

@@ -1,5 +1,5 @@
 import { DialogTrigger, Popover, Dialog } from "react-aria-components";
-import { Button } from "@ethannewiss/ui";
+import { Button } from "@ethannewiss/ui-react";
 import { Link } from "@ui";
 import { Menu, X } from "lucide-react";
 

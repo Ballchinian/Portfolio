@@ -1,4 +1,4 @@
-import { Card } from "@ethannewiss/ui";
+import { Card } from "@ethannewiss/ui-react";
 import Intro from "../../components/Intro/Intro";
 import AboutMe from "../../components/AboutMe/AboutMe";
 import Skills from "../../components/Skills/Skills";

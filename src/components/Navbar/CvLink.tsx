@@ -1,4 +1,4 @@
-import { ButtonLink } from "@ethannewiss/ui/react-router";
+import { ButtonLink } from "@ethannewiss/ui-react/react-router";
 import { NewTabMark } from "@ui";
 
 const CV_URL =
