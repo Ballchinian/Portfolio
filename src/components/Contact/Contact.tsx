@@ -12,12 +12,9 @@ export default function Contact() {
             </p>
             <p>
                 Email:{" "}
-                <Link href="mailto:ethantnewiss@hotmail.co.uk">
-                    ethantnewiss@hotmail.co.uk
+                <Link href="mailto:hello@ethannewiss.com">
+                    hello@ethannewiss.com
                 </Link>
-            </p>
-            <p>
-                Phone: <Link href="tel:+447397651227">+44 7397 651227</Link>
             </p>
         </section>
     );
